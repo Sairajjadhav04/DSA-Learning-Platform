@@ -1,0 +1,419 @@
+1. Definition of Heap
+A Heap is a special tree-based data structure that follows the Heap Property.
+
+There are two main types:
+
+Min Heap
+The parent element is smaller than or equal to its children.
+
+Example:
+
+        2
+       / \
+      5   10
+     /
+    20
+The smallest element is always at the root.
+
+Max Heap
+The parent element is greater than or equal to its children.
+
+Example:
+
+        20
+       /  \
+      10   5
+     /
+    2
+In Python, the heapq module implements a Min Heap by default.
+
+2. Heap ADT
+The Heap supports the following operations:
+
+Operation	Description
+Insert	Add an element to the heap
+Delete Min	Remove the minimum element
+Get Min	View the minimum element
+Display	Display all heap elements
+3. Representation of Min Heap
+Consider these elements:
+
+10, 5, 20, 2
+After inserting them into a Min Heap:
+
+        2
+       / \
+      5   20
+     /
+    10
+The array representation may be:
+
+[2, 5, 20, 10]
+The first element is always the minimum element:
+
+Heap[0] = 2
+4. Complete Heap Code Using heapq and match-case
+import heapq
+
+
+class MinHeap:
+
+    def __init__(self):
+        self.heap = []
+
+    # Insert element
+    def insert(self, value):
+        heapq.heappush(self.heap, value)
+        print(value, "inserted into heap")
+
+    # Delete minimum element
+    def delete_min(self):
+
+        if len(self.heap) == 0:
+            print("Heap is empty")
+
+        else:
+            print("Deleted element:", heapq.heappop(self.heap))
+
+    # Get minimum element
+    def get_min(self):
+
+        if len(self.heap) == 0:
+            print("Heap is empty")
+
+        else:
+            print("Minimum element:", self.heap[0])
+
+    # Display heap
+    def display(self):
+
+        if len(self.heap) == 0:
+            print("Heap is empty")
+
+        else:
+            print("Heap:", self.heap)
+
+
+h = MinHeap()
+
+
+while True:
+
+    print("\n\tMIN HEAP OPERATIONS\n")
+
+    print("1. Insert")
+    print("2. Delete Minimum")
+    print("3. Get Minimum")
+    print("4. Display Heap")
+    print("5. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    match choice:
+
+        case 1:
+            value = int(input("Enter value: "))
+            h.insert(value)
+
+        case 2:
+            h.delete_min()
+
+        case 3:
+            h.get_min()
+
+        case 4:
+            h.display()
+
+        case 5:
+            print("Exiting Program...")
+            break
+
+        case _:
+            print("Invalid Choice!")
+5. Create Heap Operation
+Definition
+Initially, an empty heap is created.
+
+def __init__(self):
+    self.heap = []
+Initially:
+
+Heap = [ ]
+Algorithm: CREATE_HEAP()
+Step 1: Start
+
+Step 2: Create an empty list.
+
+Step 3: Use the list to store heap elements.
+
+Step 4: Stop.
+6. Insert Operation
+Definition
+The Insert operation adds a new element to the heap.
+
+In the program:
+
+heapq.heappush(self.heap, value)
+The heappush() function automatically places the new element in the correct position to maintain the Min Heap property.
+
+Algorithm: INSERT(value)
+Step 1: Start
+
+Step 2: Read the value.
+
+Step 3: Insert the value into the heap.
+
+Step 4: Rearrange the heap to maintain Min Heap property.
+
+Step 5: Stop.
+Example
+Insert:
+
+10
+Heap:
+
+[10]
+Insert:
+
+5
+Heap:
+
+[5, 10]
+Tree representation:
+
+    5
+   /
+  10
+Insert:
+
+20
+Heap:
+
+[5, 10, 20]
+Insert:
+
+2
+Heap:
+
+[2, 5, 20, 10]
+Tree:
+
+        2
+       / \
+      5   20
+     /
+    10
+7. Delete Minimum Operation
+Definition
+The Delete Minimum operation removes the smallest element from the Min Heap.
+
+In Python:
+
+heapq.heappop(self.heap)
+The heappop() function:
+
+Removes the smallest element.
+
+Rearranges the remaining elements.
+
+Maintains the Min Heap property.
+
+Algorithm: DELETE_MIN()
+Step 1: Start
+
+Step 2: Check whether the heap is empty.
+
+Step 3: If empty:
+        Print "Heap is empty"
+        Stop.
+
+Step 4: Remove the minimum element.
+
+Step 5: Rearrange the heap.
+
+Step 6: Display the deleted element.
+
+Step 7: Stop.
+Example
+Current Heap:
+
+[2, 5, 20, 10]
+Minimum element:
+
+2
+After deletion:
+
+[5, 10, 20]
+8. Get Minimum Operation
+Definition
+The Get Minimum operation displays the smallest element without deleting it.
+
+In a Min Heap:
+
+self.heap[0]
+because the root element is always the minimum.
+
+Algorithm: GET_MIN()
+Step 1: Start
+
+Step 2: Check whether the heap is empty.
+
+Step 3: If empty:
+        Print "Heap is empty"
+
+Step 4: Otherwise display Heap[0].
+
+Step 5: Stop.
+Example
+Heap:
+
+[2, 5, 20, 10]
+Output:
+
+Minimum element: 2
+The heap remains unchanged:
+
+[2, 5, 20, 10]
+9. Display Operation
+Algorithm: DISPLAY()
+Step 1: Start
+
+Step 2: Check whether the heap is empty.
+
+Step 3: If empty:
+        Print "Heap is empty"
+
+Step 4: Otherwise display all heap elements.
+
+Step 5: Stop.
+Example:
+
+Heap: [2, 5, 20, 10]
+10. Heap Underflow
+Underflow occurs when we try to delete an element from an empty heap.
+
+Example:
+
+Heap = [ ]
+Trying:
+
+Delete Minimum
+Output:
+
+Heap is empty
+11. Complete Code Tracing
+Initially:
+
+Heap = [ ]
+Operation 1: Insert 10
+Heap = [10]
+Operation 2: Insert 5
+Heap = [5, 10]
+Operation 3: Insert 20
+Heap = [5, 10, 20]
+Operation 4: Insert 2
+Heap = [2, 5, 20, 10]
+Tree representation:
+
+        2
+       / \
+      5   20
+     /
+    10
+Operation 5: Get Minimum
+Output:
+
+Minimum element: 2
+Heap remains:
+
+[2, 5, 20, 10]
+Operation 6: Delete Minimum
+Deleted:
+
+2
+New Heap:
+
+[5, 10, 20]
+12. Time Complexity
+Using Python's heapq module:
+
+Operation	Time Complexity
+Insert	O(log n)
+Delete Minimum	O(log n)
+Get Minimum	O(1)
+Display	O(n)
+Space Complexity	O(n)
+13. Applications of Heap
+Heaps are commonly used in:
+
+1. Priority Queue
+The element with the highest priority can be efficiently accessed.
+
+2. Dijkstra's Algorithm
+Used to find the vertex with the minimum distance.
+
+3. Prim's Algorithm
+Used to select the minimum weighted edge.
+
+4. Heap Sort
+Heap data structure is used for sorting elements.
+
+5. CPU Scheduling
+Used to efficiently select processes based on priority.
+
+14. Important Viva Questions
+1. What is a Heap?
+A Heap is a tree-based data structure that follows a specific Heap property.
+
+2. What is a Min Heap?
+A Min Heap is a heap where the parent is smaller than or equal to its children.
+
+3. Where is the minimum element stored in a Min Heap?
+At the root, represented by index 0 in Python.
+
+4. Which Python module is used for Heap operations?
+heapq.
+
+5. What does heappush() do?
+It inserts an element while maintaining the heap property.
+
+6. What does heappop() do?
+It removes and returns the smallest element from the Min Heap.
+
+7. What is the time complexity of insertion?
+O(log n).
+
+8. What is the time complexity of deleting the minimum element?
+O(log n).
+
+9. What is the time complexity of accessing the minimum element?
+O(1).
+
+10. Does Python heapq implement Min Heap or Max Heap by default?
+Min Heap.
+
+Final Summary
+                MIN HEAP
+
+          Parent ≤ Children
+
+                2
+               / \
+              5   20
+             /
+            10
+
+
+Main Operations:
+
+Insert       → Add element
+Delete Min   → Remove smallest element
+Get Min      → View smallest element
+Display      → Display heap
+
+
+Python Functions:
+
+heappush()   → Insert
+heappop()    → Delete minimum
+heap[0]      → Get minimum
