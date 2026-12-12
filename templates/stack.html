@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stack | DSA Learning Platform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="stack-page">
+
+    <nav class="stack-navbar">
+        <h2>DSA<span>Learn</span></h2>
+        <a href="/">Home</a>
+    </nav>
+
+    <main class="stack-content">
+
+        <section class="stack-heading">
+            <p class="stack-tag">DATA STRUCTURE</p>
+            <h1>Stack Data Structure</h1>
+            <p>
+                Learn how Stack works, understand its operations
+                and practice with interactive visualization.
+            </p>
+        </section>
+
+        <!-- 1. Stack Introduction -->
+        <section class="learning-section">
+            <h2>1. Introduction to Stack</h2>
+
+            <p>
+                A Stack is a linear data structure that follows
+                the LIFO (Last In, First Out) principle.
+                In a Stack, insertion and deletion of elements
+                take place only from one end, called the TOP.
+            </p>
+
+            <div class="info-box">
+                <h3>What is LIFO?</h3>
+                <p>
+                    LIFO means Last In, First Out.
+                    The element inserted last will be the
+                    first element removed from the Stack.
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. Working of Stack -->
+        <section class="learning-section">
+            <h2>2. Working of Stack</h2>
+
+            <p>
+                Consider a stack containing three elements:
+                10, 20 and 30. The element 30 is at the top.
+                If we perform a Pop operation, 30 will be removed first.
+            </p>
+
+            <div class="example-box">
+                <div class="plate">30 - TOP</div>
+                <div class="plate">20</div>
+                <div class="plate">10 - BOTTOM</div>
+            </div>
+
+            <p class="small-note">
+                Elements are inserted and removed from the TOP.
+            </p>
+        </section>
+
+        <!-- 3. Stack Operations -->
+        <section class="learning-section">
+            <h2>3. Basic Stack Operations</h2>
+
+            <div class="operation-grid">
+
+                <div class="operation-card">
+                    <h3>Push</h3>
+                    <p>
+                        Adds a new element at the top of the Stack.
+                    </p>
+                    <code>stack.append(10)</code>
+                </div>
+
+                <div class="operation-card">
+                    <h3>Pop</h3>
+                    <p>
+                        Removes the top element from the Stack.
+                    </p>
+                    <code>stack.pop()</code>
+                </div>
+
+                <div class="operation-card">
+                    <h3>Peek</h3>
+                    <p>
+                        Returns the top element without removing it.
+                    </p>
+                    <code>stack[-1]</code>
+                </div>
+
+                <div class="operation-card">
+                    <h3>IsEmpty</h3>
+                    <p>
+                        Checks whether the Stack is empty.
+                    </p>
+                    <code>len(stack) == 0</code>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. Interactive Visualizer -->
+        <section class="learning-section visualizer-section">
+
+            <h2>4. Interactive Stack Visualizer</h2>
+
+            <p>
+                Enter values and perform Push and Pop operations
+                to understand how a Stack works.
+            </p>
+
+            <div class="controls">
+
+                <input
+                    type="text"
+                    id="stackValue"
+                    placeholder="Enter an element"
+                >
+
+                <button onclick="pushElement()">Push</button>
+                <button onclick="popElement()">Pop</button>
+
+            </div>
+
+            <p id="message"></p>
+
+            <h3>Stack Visualization</h3>
+
+            <div id="stackDisplay" class="stack-container">
+                <p>Stack is empty</p>
+            </div>
+
+            <h3>
+                Stack Size:
+                <span id="stackSize">0</span>
+            </h3>
+
+        </section>
+
+        <!-- 5. Complexity -->
+        <section class="learning-section">
+            <h2>5. Time Complexity</h2>
+
+            <p>
+                Time complexity represents the time required
+                to perform an operation as the input size grows.
+            </p>
+
+            <table class="complexity-table">
+                <thead>
+                    <tr>
+                        <th>Operation</th>
+                        <th>Time Complexity</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Push</td>
+                        <td>O(1)</td>
+                    </tr>
+                    <tr>
+                        <td>Pop</td>
+                        <td>O(1)</td>
+                    </tr>
+                    <tr>
+                        <td>Peek</td>
+                        <td>O(1)</td>
+                    </tr>
+                    <tr>
+                        <td>IsEmpty</td>
+                        <td>O(1)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="small-note">
+                Space Complexity: O(n), where n is the number
+                of elements stored in the Stack.
+            </p>
+        </section>
+
+        <!-- 6. Applications -->
+        <section class="learning-section">
+            <h2>6. Applications of Stack</h2>
+
+            <ul class="application-list">
+                <li>Undo and Redo operations.</li>
+                <li>Browser history navigation.</li>
+                <li>Function calls and recursion.</li>
+                <li>Expression evaluation.</li>
+                <li>Balanced parentheses checking.</li>
+            </ul>
+        </section>
+
+        <footer class="stack-footer">
+            <p>DSA Learning Platform | Learn. Visualize. Practice.</p>
+            <a href="/">Back to Home</a>
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/stack.js') }}"></script>
+
+</body>
+</html>

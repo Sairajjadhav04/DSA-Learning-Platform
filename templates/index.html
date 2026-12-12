@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Learning Platform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">DSA<span>Learn</span></div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="#data-structures">Data Structures</a></li>
+            <li><a href="#algorithms">Algorithms</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+            <p class="tagline">WELCOME TO DSA LEARNING PLATFORM</p>
+
+            <h1>Learn Data Structures<br>
+                & Algorithms Visually</h1>
+
+            <p class="hero-description">
+                Understand DSA concepts, explore operations,
+                and visualize algorithms step by step.
+            </p>
+
+            <a href="#data-structures" class="explore-btn">
+                Start Learning
+            </a>
+        </div>
+
+    </section>
+
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <h2>What do you want to learn today?</h2>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search Stack, Queue, Sorting..."
+            onkeyup="searchTopics()">
+    </section>
+
+
+    <!-- Data Structures -->
+    <section class="topics-section" id="data-structures">
+
+        <h2>Data Structures</h2>
+        <p class="section-description">
+            Learn how data is organized and stored.
+        </p>
+
+        <div class="topic-container">
+
+            <a href="{{ url_for('stack_page') }}"
+               class="topic-card">
+                <div class="topic-icon">📚</div>
+                <h3>Stack</h3>
+                <p>Learn Push, Pop and Peek operations.</p>
+                <span>Explore →</span>
+            </a>
+
+            <a href="{{ url_for('queue_page') }}"
+               class="topic-card">
+                <div class="topic-icon">🚶</div>
+                <h3>Queue</h3>
+                <p>Understand Enqueue and Dequeue operations.</p>
+                <span>Explore →</span>
+            </a>
+
+            <a href="{{ url_for('linked_list_page') }}"
+               class="topic-card">
+                <div class="topic-icon">🔗</div>
+                <h3>Linked List</h3>
+                <p>Explore nodes, insertion and deletion.</p>
+                <span>Explore →</span>
+            </a>
+
+            <a href="#" class="topic-card">
+                <div class="topic-icon">📦</div>
+                <h3>Array</h3>
+                <p>Learn traversal, insertion and deletion.</p>
+                <span>Coming Soon</span>
+            </a>
+
+            <a href="#" class="topic-card">
+                <div class="topic-icon">🌳</div>
+                <h3>Tree</h3>
+                <p>Understand tree structures and traversal.</p>
+                <span>Coming Soon</span>
+            </a>
+
+            <a href="#" class="topic-card">
+                <div class="topic-icon">🕸️</div>
+                <h3>Graph</h3>
+                <p>Explore vertices, edges and traversal.</p>
+                <span>Coming Soon</span>
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- Algorithms -->
+    <section class="topics-section" id="algorithms">
+
+        <h2>Algorithms</h2>
+        <p class="section-description">
+            Understand problem-solving techniques step by step.
+        </p>
+
+        <div class="topic-container">
+
+            <a href="#" class="topic-card">
+                <div class="topic-icon">🔍</div>
+                <h3>Searching</h3>
+                <p>Learn Linear Search and Binary Search.</p>
+                <span>Coming Soon</span>
+            </a>
+
+            <a href="#" class="topic-card">
+                <div class="topic-icon">📊</div>
+                <h3>Sorting</h3>
+                <p>Explore Bubble, Selection and Merge Sort.</p>
+                <span>Coming Soon</span>
+            </a>
+
+            <a href="#" class="topic-card">
+                <div class="topic-icon">🧭</div>
+                <h3>Graph Algorithms</h3>
+                <p>Learn BFS, DFS and shortest paths.</p>
+                <span>Coming Soon</span>
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>DSA Learning Platform | Learn. Visualize. Practice.</p>
+    </footer>
+
+
+    <!-- Search Functionality -->
+    <script>
+        function searchTopics() {
+
+            let input = document.getElementById("searchInput")
+                .value.toLowerCase();
+
+            let cards = document.querySelectorAll(".topic-card");
+
+            cards.forEach(function(card) {
+
+                let text = card.innerText.toLowerCase();
+
+                if (text.includes(input)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+        }
+    </script>
+
+</body>
+</html>
