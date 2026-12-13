@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Linked List | DSA Learning Platform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="stack-page">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <h2>DSA Learning Platform</h2>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/stack">Stack</a>
+            <a href="/queue">Queue</a>
+            <a href="/linked-list">Linked List</a>
+        </div>
+    </nav>
+
+
+    <!-- HEADER -->
+    <header class="page-header">
+        <h1>Linked List</h1>
+        <p>Understand Linked Lists, their operations and algorithms.</p>
+    </header>
+
+
+    <main class="stack-content">
+
+        <!-- INTRODUCTION -->
+        <section class="stack-section">
+            <h2>1. Introduction to Linked List</h2>
+
+            <p>
+                A Linked List is a linear data structure in which elements
+                are stored in separate objects called nodes. Each node
+                contains data and a reference to the next node.
+            </p>
+
+            <p>
+                Unlike arrays, linked list elements are not stored in
+                contiguous memory locations.
+            </p>
+
+            <h3>Structure of a Node</h3>
+
+            <ul>
+                <li><b>Data:</b> Stores the actual value.</li>
+                <li><b>Next:</b> Stores the address or reference of the next node.</li>
+                <li><b>Head:</b> Points to the first node.</li>
+                <li><b>NULL:</b> Indicates the end of the list.</li>
+            </ul>
+
+            <div class="queue-example">
+                <div class="queue-labels">
+                    <span>HEAD</span>
+                    <span>NULL</span>
+                </div>
+
+                <div class="queue-example-items">
+                    <div class="queue-example-element">10 →</div>
+                    <div class="queue-example-element">20 →</div>
+                    <div class="queue-example-element">30</div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CHARACTERISTICS -->
+        <section class="stack-section">
+            <h2>2. Characteristics of Linked List</h2>
+
+            <ul>
+                <li>Dynamic size.</li>
+                <li>Memory is allocated when required.</li>
+                <li>Insertion and deletion are efficient when the required node is known.</li>
+                <li>Elements are connected using references.</li>
+                <li>Random access is not possible.</li>
+            </ul>
+        </section>
+
+
+        <!-- TYPES -->
+        <section class="stack-section">
+            <h2>3. Types of Linked Lists</h2>
+
+            <h3>1. Singly Linked List</h3>
+            <p>
+                Each node contains data and a reference to the next node.
+                Traversal is possible only in the forward direction.
+            </p>
+
+            <h3>2. Doubly Linked List</h3>
+            <p>
+                Each node contains data, a reference to the previous node
+                and a reference to the next node.
+            </p>
+
+            <h3>3. Circular Linked List</h3>
+            <p>
+                The last node points back to the first node, forming a circle.
+            </p>
+
+            <h3>4. Circular Doubly Linked List</h3>
+            <p>
+                Each node has previous and next references, and the first
+                and last nodes are connected in both directions.
+            </p>
+        </section>
+
+
+        <!-- OPERATIONS -->
+        <section class="stack-section">
+            <h2>4. Basic Operations</h2>
+
+            <h3>1. Traversal</h3>
+            <p>Visiting every node from the first node to the last node.</p>
+
+            <h3>2. Insertion</h3>
+            <ul>
+                <li>Insertion at the beginning.</li>
+                <li>Insertion at the end.</li>
+                <li>Insertion at a specific position.</li>
+            </ul>
+
+            <h3>3. Deletion</h3>
+            <ul>
+                <li>Deletion from the beginning.</li>
+                <li>Deletion from the end.</li>
+                <li>Deletion from a specific position.</li>
+            </ul>
+
+            <h3>4. Searching</h3>
+            <p>Finding whether a particular value exists in the linked list.</p>
+
+            <h3>5. Updating</h3>
+            <p>Changing the value stored in a particular node.</p>
+        </section>
+
+
+        <!-- ALGORITHMS -->
+        <section class="stack-section">
+            <h2>5. Important Linked List Algorithms</h2>
+
+            <h3>Algorithm 1: Traversal</h3>
+            <ol>
+                <li>Start from the head node.</li>
+                <li>Check whether the current node is NULL.</li>
+                <li>Display the data of the current node.</li>
+                <li>Move to the next node.</li>
+                <li>Repeat until NULL is reached.</li>
+            </ol>
+
+            <h3>Algorithm 2: Insertion at Beginning</h3>
+            <ol>
+                <li>Create a new node.</li>
+                <li>Store the value in the new node.</li>
+                <li>Set the new node's next reference to head.</li>
+                <li>Update head to the new node.</li>
+            </ol>
+
+            <h3>Algorithm 3: Insertion at End</h3>
+            <ol>
+                <li>Create a new node and set its next to NULL.</li>
+                <li>If the list is empty, make it the head.</li>
+                <li>Otherwise, traverse to the last node.</li>
+                <li>Connect the last node to the new node.</li>
+            </ol>
+
+            <h3>Algorithm 4: Deletion at Beginning</h3>
+            <ol>
+                <li>Check whether the list is empty.</li>
+                <li>Store the current head temporarily.</li>
+                <li>Move head to the next node.</li>
+                <li>Remove the old first node.</li>
+            </ol>
+
+            <h3>Algorithm 5: Searching</h3>
+            <ol>
+                <li>Start from the head node.</li>
+                <li>Compare the current node's data with the target.</li>
+                <li>If matched, return its position.</li>
+                <li>Otherwise, move to the next node.</li>
+                <li>If NULL is reached, the value is not found.</li>
+            </ol>
+
+            <h3>Algorithm 6: Reversing a Linked List</h3>
+            <ol>
+                <li>Initialize previous as NULL.</li>
+                <li>Set current to head.</li>
+                <li>Store current's next node temporarily.</li>
+                <li>Point current's next to previous.</li>
+                <li>Move previous and current forward.</li>
+                <li>Repeat until current becomes NULL.</li>
+                <li>Update head to previous.</li>
+            </ol>
+        </section>
+
+
+        <!-- COMPLEXITY -->
+        <section class="stack-section">
+            <h2>6. Time Complexity</h2>
+
+            <table class="complexity-table">
+                <tr>
+                    <th>Operation</th>
+                    <th>Time Complexity</th>
+                </tr>
+                <tr>
+                    <td>Traversal</td>
+                    <td>O(n)</td>
+                </tr>
+                <tr>
+                    <td>Insertion at Beginning</td>
+                    <td>O(1)</td>
+                </tr>
+                <tr>
+                    <td>Insertion at End</td>
+                    <td>O(n)</td>
+                </tr>
+                <tr>
+                    <td>Deletion at Beginning</td>
+                    <td>O(1)</td>
+                </tr>
+                <tr>
+                    <td>Deletion at End</td>
+                    <td>O(n)</td>
+                </tr>
+                <tr>
+                    <td>Searching</td>
+                    <td>O(n)</td>
+                </tr>
+                <tr>
+                    <td>Access by Position</td>
+                    <td>O(n)</td>
+                </tr>
+            </table>
+        </section>
+
+
+        <!-- APPLICATIONS -->
+        <section class="stack-section">
+            <h2>7. Applications of Linked List</h2>
+
+            <ul>
+                <li>Implementation of Stack and Queue.</li>
+                <li>Music playlist navigation.</li>
+                <li>Browser forward and backward navigation.</li>
+                <li>Memory management.</li>
+                <li>Polynomial representation.</li>
+                <li>Graph adjacency lists.</li>
+            </ul>
+        </section>
+
+
+        <!-- VISUALIZER -->
+        <section class="stack-section">
+            <h2>8. Interactive Linked List Visualizer</h2>
+
+            <p>
+                Perform insertion, deletion and searching operations
+                on a Singly Linked List.
+            </p>
+
+            <div class="stack-controls">
+
+                <input type="number"
+                       id="linkedListValue"
+                       placeholder="Enter value">
+
+                <input type="number"
+                       id="linkedListPosition"
+                       placeholder="Position (1-based)"
+                       min="1">
+
+                <button onclick="insertAtBeginning()">
+                    Insert at Beginning
+                </button>
+
+                <button onclick="insertAtEnd()">
+                    Insert at End
+                </button>
+
+                <button onclick="insertAtPosition()">
+                    Insert at Position
+                </button>
+
+                <button onclick="deleteAtBeginning()">
+                    Delete Beginning
+                </button>
+
+                <button onclick="deleteAtEnd()">
+                    Delete End
+                </button>
+
+                <button onclick="deleteAtPosition()">
+                    Delete at Position
+                </button>
+
+                <button onclick="searchNode()">
+                    Search
+                </button>
+
+                <button onclick="traverseList()">
+                    Traverse
+                </button>
+
+            </div>
+
+            <p id="linkedListMessage"></p>
+
+            <div class="queue-container"
+                 id="linkedListDisplay">
+                Linked List is empty
+            </div>
+
+            <button onclick="clearLinkedList()">
+                Clear Linked List
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>DSA Learning Platform  Learn Data Structures and Algorithms</p>
+        <button onclick="window.location.href='/'">Back to Home</button>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/linked_list.js') }}"></script>
+
+</body>
+</html>
