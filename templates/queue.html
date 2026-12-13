@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Queue | DSA Learning Platform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="stack-page">
+
+    <!-- Navigation -->
+    <nav class="stack-navbar">
+        <h2>DSA<span>Learn</span></h2>
+        <a href="/">Home</a>
+    </nav>
+
+    <main class="stack-content">
+
+        <!-- Heading -->
+        <section class="stack-heading">
+            <p class="stack-tag">DATA STRUCTURE</p>
+
+            <h1>Queue Data Structure</h1>
+
+            <p>
+                Learn how Queue works, understand the FIFO principle
+                and practice Queue operations using interactive visualization.
+            </p>
+        </section>
+
+        <!-- 1. Introduction -->
+        <section class="learning-section">
+
+            <h2>1. Introduction to Queue</h2>
+
+            <p>
+                A Queue is a linear data structure in which elements
+                are inserted from one end called REAR and removed
+                from the other end called FRONT.
+            </p>
+
+            <p>
+                Queue follows the FIFO (First In, First Out) principle.
+                This means the element inserted first will be removed first.
+            </p>
+
+            <div class="info-box">
+
+                <h3>What is FIFO?</h3>
+
+                <p>
+                    FIFO stands for First In, First Out.
+                    The first element added to the Queue is the
+                    first element that gets removed.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- 2. Working of Queue -->
+        <section class="learning-section">
+
+            <h2>2. Working of Queue</h2>
+
+            <p>
+                Consider a Queue containing three elements:
+                10, 20 and 30.
+            </p>
+
+            <p>
+                The element 10 is at the FRONT, while 30 is at the REAR.
+                If we perform a Dequeue operation, 10 will be removed first.
+            </p>
+
+            <div class="queue-example">
+
+                <div class="queue-labels">
+                    <span>FRONT</span>
+                    <span>REAR</span>
+                </div>
+
+                <div class="queue-example-items">
+                    <div class="queue-example-element">10</div>
+                    <div class="queue-example-element">20</div>
+                    <div class="queue-example-element">30</div>
+                </div>
+
+            </div>
+
+            <p class="small-note">
+                Insertion takes place at REAR and deletion takes place at FRONT.
+            </p>
+
+            <div class="info-box">
+
+                <h3>Real-Life Example: Ticket Counter</h3>
+
+                <p>
+                    Imagine people standing in a line at a railway
+                    ticket counter. The person who arrives first
+                    gets the ticket first. New people join at the
+                    end of the line.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- 3. Queue Operations -->
+        <section class="learning-section">
+
+            <h2>3. Basic Queue Operations</h2>
+
+            <div class="operation-grid">
+
+                <div class="operation-card">
+
+                    <h3>Enqueue</h3>
+
+                    <p>
+                        Adds a new element at the REAR of the Queue.
+                    </p>
+
+                    <code>queue.append(10)</code>
+
+                </div>
+
+                <div class="operation-card">
+
+                    <h3>Dequeue</h3>
+
+                    <p>
+                        Removes an element from the FRONT of the Queue.
+                    </p>
+
+                    <code>queue.popleft()</code>
+
+                </div>
+
+                <div class="operation-card">
+
+                    <h3>Peek</h3>
+
+                    <p>
+                        Returns the FRONT element without removing it.
+                    </p>
+
+                    <code>queue[0]</code>
+
+                </div>
+
+                <div class="operation-card">
+
+                    <h3>IsEmpty</h3>
+
+                    <p>
+                        Checks whether the Queue contains any elements.
+                    </p>
+
+                    <code>len(queue) == 0</code>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 4. Interactive Queue Visualizer -->
+        <section class="learning-section visualizer-section">
+
+            <h2>4. Interactive Queue Visualizer</h2>
+
+            <p>
+                Enter values and perform Enqueue and Dequeue
+                operations to understand how a Queue works.
+            </p>
+
+            <div class="controls">
+
+                <input
+                    type="text"
+                    id="queueValue"
+                    placeholder="Enter an element"
+                >
+
+                <button onclick="enqueueElement()">Enqueue</button>
+
+                <button onclick="dequeueElement()">Dequeue</button>
+
+            </div>
+
+            <p id="queueMessage"></p>
+
+            <h3>Queue Visualization</h3>
+
+            <div id="queueDisplay" class="queue-container">
+
+                <p>Queue is empty</p>
+
+            </div>
+
+            <div class="queue-status">
+
+                <h3>
+                    FRONT:
+                    <span id="queueFront">-</span>
+                </h3>
+
+                <h3>
+                    REAR:
+                    <span id="queueRear">-</span>
+                </h3>
+
+                <h3>
+                    Queue Size:
+                    <span id="queueSize">0</span>
+                </h3>
+
+            </div>
+
+        </section>
+
+        <!-- 5. Complexity -->
+        <section class="learning-section">
+
+            <h2>5. Time and Space Complexity</h2>
+
+            <p>
+                Time complexity represents the time required
+                to perform an operation as the number of elements grows.
+            </p>
+
+            <table class="complexity-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Operation</th>
+                        <th>Time Complexity</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Enqueue</td>
+                        <td>O(1)</td>
+                    </tr>
+
+                    <tr>
+                        <td>Dequeue</td>
+                        <td>O(1)</td>
+                    </tr>
+
+                    <tr>
+                        <td>Peek</td>
+                        <td>O(1)</td>
+                    </tr>
+
+                    <tr>
+                        <td>IsEmpty</td>
+                        <td>O(1)</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <p class="small-note">
+                Space Complexity: O(n), where n is the number
+                of elements stored in the Queue.
+            </p>
+
+        </section>
+
+        <!-- 6. Applications -->
+        <section class="learning-section">
+
+            <h2>6. Applications of Queue</h2>
+
+            <ul class="application-list">
+
+                <li>CPU process scheduling.</li>
+
+                <li>Printer job scheduling.</li>
+
+                <li>Breadth First Search (BFS) in graphs.</li>
+
+                <li>Customer service and ticket booking systems.</li>
+
+                <li>Network data packet handling.</li>
+
+                <li>Task scheduling in operating systems.</li>
+
+            </ul>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="stack-footer">
+
+            <p>Learn. Visualize. Practice.</p>
+
+            <a href="/">Back to Home</a>
+
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/queue.js') }}"></script>
+
+</body>
+</html>
