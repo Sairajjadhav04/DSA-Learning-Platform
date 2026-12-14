@@ -1,7 +1,14 @@
+
 from pathlib import Path
 from flask import Flask, render_template, request, jsonify
 from collections import deque
+from code_folder import tree_backend
+
 app = Flask(__name__)
+
+# TREE OBJECT
+tree = tree_backend.BinarySearchTree()
+
 
 # -------------------------
 # LINKED LIST NODE
@@ -180,6 +187,38 @@ def linked_list_page():
 
 
 # -------------------------
+# HEAP PAGE
+# -------------------------
+
+@app.route("/heap")
+def heap_page():
+
+    content_path = (
+        Path(__file__).parent
+        / "content"
+        / "txt_files"
+        / "heap_using_python.txt"
+    )
+
+    with open(content_path, "r", encoding="utf-8") as file:
+        heap_content = file.read()
+
+    return render_template(
+        "heap.html",
+        heap_content=heap_content
+    )
+
+
+# -------------------------
+# TREE PAGE
+# -------------------------
+
+@app.route("/tree")
+def tree_page():
+    return render_template("tree.html")
+
+
+# -------------------------
 # STACK API
 # -------------------------
 
@@ -266,14 +305,13 @@ def queue_operations():
         "is_empty": len(queue) == 0
     })
 
+
 # -------------------------
 # LINKED LIST API
 # -------------------------
 
 @app.route("/api/linked-list", methods=["GET", "POST", "DELETE"])
 def linked_list_operations():
-
-    # GET: Display Linked List
     if request.method == "GET":
         return jsonify({
             "linked_list": linked_list.to_list(),
@@ -282,7 +320,6 @@ def linked_list_operations():
 
     data = request.get_json(silent=True) or {}
 
-    # POST: Perform operations
     if request.method == "POST":
 
         operation = data.get("operation")
@@ -361,7 +398,9 @@ def linked_list_operations():
 
         elif operation == "traverse":
             return jsonify({
-                "message": "Traversal: " + " -> ".join(map(str, linked_list.to_list())) + " -> NULL",
+                "message": "Traversal: " + " -> ".join(
+                    map(str, linked_list.to_list())
+                ) + " -> NULL",
                 "linked_list": linked_list.to_list()
             })
 
@@ -376,27 +415,135 @@ def linked_list_operations():
             "linked_list": linked_list.to_list(),
             "length": len(linked_list.to_list())
         })
+
+
 # -------------------------
-# HEAP PAGE
+# TREE API
 # -------------------------
 
-@app.route("/heap")
-def heap_page():
+def get_tree_response(message=None):
 
-    content_path = (
-        Path(__file__).parent
-        / "content"
-        / "txt_files"
-        / "heap_using_python.txt"
-    )
+    response = {
+        "tree": tree.get_tree(),
+        "inorder": tree.inorder(),
+        "preorder": tree.preorder(),
+        "postorder": tree.postorder()
+    }
 
-    with open(content_path, "r", encoding="utf-8") as file:
-        heap_content = file.read()
+    if message:
+        response["message"] = message
 
-    return render_template(
-        "heap.html",
-        heap_content=heap_content
-    )
+    return response
+
+
+def get_tree_value():
+
+    data = request.get_json(silent=True) or {}
+
+    if "value" not in data or str(data["value"]).strip() == "":
+        return None, (jsonify({
+            "success": False,
+            "message": "Please enter a value."
+        }), 400)
+
+    try:
+        value = int(data["value"])
+
+    except (TypeError, ValueError):
+        return None, (jsonify({
+            "success": False,
+            "message": "Please enter a valid integer."
+        }), 400)
+
+    return value, None
+
+
+# GET TREE
+@app.route("/api/tree", methods=["GET"])
+def get_tree():
+
+    return jsonify(get_tree_response())
+
+
+# INSERT NODE
+@app.route("/api/tree/insert", methods=["POST"])
+def insert_tree_node():
+
+    value, error_response = get_tree_value()
+
+    if error_response:
+        return error_response
+
+    if tree.search(value):
+        return jsonify({
+            "success": False,
+            "message": f"{value} already exists. Duplicate values are not allowed."
+        }), 400
+
+    tree.insert(value)
+
+    return jsonify({
+        "success": True,
+        **get_tree_response(f"{value} inserted successfully.")
+    })
+
+
+# SEARCH NODE
+@app.route("/api/tree/search", methods=["POST"])
+def search_tree_node():
+
+    value, error_response = get_tree_value()
+
+    if error_response:
+        return error_response
+
+    found = tree.search(value)
+
+    return jsonify({
+        "success": True,
+        "found": found,
+        "message": (
+            f"{value} found in the tree."
+            if found else f"{value} was not found in the tree."
+        )
+    })
+
+
+# DELETE NODE
+@app.route("/api/tree/delete", methods=["POST"])
+def delete_tree_node():
+
+    value, error_response = get_tree_value()
+
+    if error_response:
+        return error_response
+
+    if not tree.search(value):
+        return jsonify({
+            "success": False,
+            "message": f"{value} does not exist in the tree."
+        }), 404
+
+    tree.delete(value)
+
+    return jsonify({
+        "success": True,
+        **get_tree_response(f"{value} deleted successfully.")
+    })
+
+
+# CLEAR TREE
+@app.route("/api/tree/clear", methods=["POST"])
+def clear_tree():
+
+    tree.clear()
+
+    return jsonify({
+        "success": True,
+        **get_tree_response("Tree cleared successfully.")
+    })
+
+
 # -------------------------
 # RUN FLASK APPLICATION
 # -------------------------
