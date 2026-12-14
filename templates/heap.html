@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Heap | DSA Learning Platform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="heap-page">
+
+    <nav class="navbar">
+        <h2 class="logo">DSA Learning Platform</h2>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/stack">Stack</a>
+            <a href="/queue">Queue</a>
+            <a href="/linked-list">Linked List</a>
+            <a href="/heap" class="active">Heap</a>
+        </div>
+    </nav>
+
+    <header class="heap-header">
+        <h1>Heap Data Structure</h1>
+        <p>Understand Min Heap, Max Heap and their operations through visualization.</p>
+    </header>
+
+    <main class="heap-content">
+
+        <!-- Study Material -->
+        <section class="heap-section">
+            <h2>Study Material</h2>
+
+            <div class="heap-study-content">{{ heap_content }}</div>
+        </section>
+
+        <!-- Heap Visualizer -->
+        <section class="heap-section">
+
+            <div class="heap-title">
+                <h2>Interactive Heap Visualizer</h2>
+                <p>Insert elements and observe how the heap is organized.</p>
+            </div>
+
+            <div class="heap-controls">
+
+                <div class="heap-control-group">
+                    <label for="heapType">Select Heap Type</label>
+
+                    <select id="heapType">
+                        <option value="min">Min Heap</option>
+                        <option value="max">Max Heap</option>
+                    </select>
+                </div>
+
+                <div class="heap-control-group">
+                    <label for="heapValue">Enter Value</label>
+
+                    <input
+                        type="number"
+                        id="heapValue"
+                        placeholder="Enter a number"
+                    >
+                </div>
+
+                <button id="insertHeapBtn" class="heap-btn primary">
+                    Insert
+                </button>
+
+                <button id="extractHeapBtn" class="heap-btn danger">
+                    Extract Root
+                </button>
+
+                <button id="peekHeapBtn" class="heap-btn secondary">
+                    Peek
+                </button>
+
+                <button id="clearHeapBtn" class="heap-btn clear">
+                    Clear
+                </button>
+
+            </div>
+
+            <!-- Status Cards -->
+            <div class="heap-status">
+
+                <div class="heap-status-card">
+                    <span>Heap Type</span>
+                    <h3 id="heapTypeStatus">Min Heap</h3>
+                </div>
+
+                <div class="heap-status-card">
+                    <span>Total Elements</span>
+                    <h3 id="heapSize">0</h3>
+                </div>
+
+                <div class="heap-status-card">
+                    <span>Root Element</span>
+                    <h3 id="heapRoot">-</h3>
+                </div>
+
+            </div>
+
+            <div id="heapMessage" class="heap-message">
+                Select a heap type and insert a value to begin.
+            </div>
+
+            <!-- Tree -->
+            <div class="heap-visual-area">
+                <h3>Binary Tree Representation</h3>
+
+                <div id="heapTree" class="heap-tree">
+                    <p class="heap-empty">Your heap is empty.</p>
+                </div>
+            </div>
+
+            <!-- Array -->
+            <div class="heap-array-area">
+                <h3>Array Representation</h3>
+
+                <div id="heapArray" class="heap-array">
+                    <span class="heap-empty">No elements</span>
+                </div>
+            </div>
+
+            <!-- Index Formula -->
+            <div class="heap-formula">
+                <h3>Array Index Relationships</h3>
+
+                <p><strong>Parent:</strong> Math.floor((i - 1) / 2)</p>
+                <p><strong>Left Child:</strong> 2 × i + 1</p>
+                <p><strong>Right Child:</strong> 2 × i + 2</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="heap-footer">
+        <p>DSA Learning Platform | Learn Data Structures and Algorithms</p>
+        <button onclick="window.location.href='/'">Back to Home</button>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/heap.js') }}"></script>
+
+</body>
+</html>
